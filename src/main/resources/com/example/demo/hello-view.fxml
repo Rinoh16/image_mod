@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.TitledPane?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.demo.HelloController"
+            style="-fx-background-color: linear-gradient(to bottom, #f8fafc, #e2e8f0);">
+
+    <top>
+        <VBox spacing="12"
+              alignment="CENTER"
+              style="-fx-background-color: rgba(255,255,255,0.92);
+                     -fx-background-radius: 0 0 24 24;
+                     -fx-padding: 18;
+                     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 12, 0.2, 0, 2);">
+
+            <padding>
+                <Insets top="18" right="18" bottom="18" left="18"/>
+            </padding>
+
+            <!-- Barre principale -->
+            <HBox spacing="12" alignment="CENTER">
+                <Button text="Charger"
+                        onAction="#handleLoadImage"
+                        style="-fx-background-color: #6d9eeb;
+                               -fx-text-fill: white;
+                               -fx-font-size: 13px;
+                               -fx-font-weight: bold;
+                               -fx-background-radius: 18;
+                               -fx-padding: 9 18 9 18;
+                               -fx-cursor: hand;" />
+
+                <TextField fx:id="tagInputField"
+                           promptText="Entrer un tag..."
+                           prefWidth="240"
+                           style="-fx-background-color: white;
+                                  -fx-text-fill: #334155;
+                                  -fx-prompt-text-fill: #94a3b8;
+                                  -fx-font-size: 13px;
+                                  -fx-background-radius: 18;
+                                  -fx-border-color: #dbeafe;
+                                  -fx-border-radius: 18;
+                                  -fx-padding: 9 14 9 14;" />
+
+                <Button text="Rechercher"
+                        onAction="#handleSearchImage"
+                        style="-fx-background-color: #67c6a3;
+                               -fx-text-fill: white;
+                               -fx-font-size: 13px;
+                               -fx-font-weight: bold;
+                               -fx-background-radius: 18;
+                               -fx-padding: 9 18 9 18;
+                               -fx-cursor: hand;" />
+
+                <Button text="Enregistrer"
+                        onAction="#handleSaveWithTag"
+                        style="-fx-background-color: #f3b66d;
+                               -fx-text-fill: white;
+                               -fx-font-size: 13px;
+                               -fx-font-weight: bold;
+                               -fx-background-radius: 18;
+                               -fx-padding: 9 18 9 18;
+                               -fx-cursor: hand;" />
+            </HBox>
+
+            <!-- Outils généraux -->
+            <TitledPane text="Outils généraux"
+                        expanded="true"
+                        animated="true"
+                        style="-fx-text-fill: #334155;
+                               -fx-font-weight: bold;
+                               -fx-background-color: transparent;">
+                <content>
+                    <HBox spacing="10" alignment="CENTER"
+                          style="-fx-background-color: rgba(255,255,255,0.75);
+                                 -fx-background-radius: 18;
+                                 -fx-padding: 12;">
+                        <Button fx:id="rotateButton" text="Rotation"
+                                onAction="#handleRotateImage"
+                                style="-fx-background-color: #9f8df2;
+                                       -fx-text-fill: white;
+                                       -fx-font-weight: bold;
+                                       -fx-background-radius: 18;
+                                       -fx-padding: 8 16 8 16;
+                                       -fx-cursor: hand;" />
+
+                        <Button fx:id="mirrorButton" text="🪞 Symétrie"
+                                onAction="#handleMirrorImage"
+                                style="-fx-background-color: #f093b0;
+                                       -fx-text-fill: white;
+                                       -fx-font-weight: bold;
+                                       -fx-background-radius: 18;
+                                       -fx-padding: 8 16 8 16;
+                                       -fx-cursor: hand;" />
+
+                        <Button fx:id="encryptButton" text="Crypter"
+                                onAction="#handleEncrypt"
+                                style="-fx-background-color: #f4a261;
+                                       -fx-text-fill: white;
+                                       -fx-font-weight: bold;
+                                       -fx-background-radius: 18;
+                                       -fx-padding: 8 16 8 16;
+                                       -fx-cursor: hand;" />
+
+                        <Button fx:id="decryptButton" text="Décrypter"
+                                onAction="#handleDecrypt"
+                                style="-fx-background-color: #f7b267;
+                                       -fx-text-fill: white;
+                                       -fx-font-weight: bold;
+                                       -fx-background-radius: 18;
+                                       -fx-padding: 8 16 8 16;
+                                       -fx-cursor: hand;" />
+
+                        <Button fx:id="resetButton" text="Reset"
+                                onAction="#handleResetImage"
+                                style="-fx-background-color: #ef7b7b;
+                                       -fx-text-fill: white;
+                                       -fx-font-weight: bold;
+                                       -fx-background-radius: 18;
+                                       -fx-padding: 8 16 8 16;
+                                       -fx-cursor: hand;" />
+                    </HBox>
+                </content>
+            </TitledPane>
+
+            <!-- Filtres -->
+            <TitledPane text="Filtres"
+                        expanded="false"
+                        animated="true"
+                        style="-fx-text-fill: #334155;
+                               -fx-font-weight: bold;
+                               -fx-background-color: transparent;">
+                <content>
+                    <HBox spacing="10" alignment="CENTER"
+                          style="-fx-background-color: rgba(255,255,255,0.75);
+                                 -fx-background-radius: 18;
+                                 -fx-padding: 12;">
+
+                        <!-- Même couleur pour tous les filtres -->
+                        <Button fx:id="grayscaleButton" text="N&amp;B"
+                                onAction="#handleGrayscale"
+                                style="-fx-background-color: #7da8d6;
+                                       -fx-text-fill: white;
+                                       -fx-font-weight: bold;
+                                       -fx-background-radius: 18;
+                                       -fx-padding: 8 16 8 16;
+                                       -fx-cursor: hand;" />
+
+                        <Button fx:id="sepiaButton" text="Sépia"
+                                onAction="#handleSepia"
+                                style="-fx-background-color: #7da8d6;
+                                       -fx-text-fill: white;
+                                       -fx-font-weight: bold;
+                                       -fx-background-radius: 18;
+                                       -fx-padding: 8 16 8 16;
+                                       -fx-cursor: hand;" />
+
+                        <Button fx:id="invertButton" text="Inverser"
+                                onAction="#handleInvert"
+                                style="-fx-background-color: #7da8d6;
+                                       -fx-text-fill: white;
+                                       -fx-font-weight: bold;
+                                       -fx-background-radius: 18;
+                                       -fx-padding: 8 16 8 16;
+                                       -fx-cursor: hand;" />
+
+                        <Button fx:id="sobelButton" text="Sobel"
+                                onAction="#handleSobel"
+                                style="-fx-background-color: #7da8d6;
+                                       -fx-text-fill: white;
+                                       -fx-font-weight: bold;
+                                       -fx-background-radius: 18;
+                                       -fx-padding: 8 16 8 16;
+                                       -fx-cursor: hand;" />
+                    </HBox>
+                </content>
+            </TitledPane>
+
+        </VBox>
+    </top>
+
+    <center>
+        <VBox alignment="CENTER" spacing="20">
+            <padding>
+                <Insets top="22" right="20" bottom="22" left="20"/>
+            </padding>
+
+            <StackPane fx:id="imageContainer"
+                       maxWidth="760"
+                       prefWidth="760"
+                       minHeight="430"
+                       prefHeight="430"
+                       maxHeight="430"
+                       style="-fx-background-color: rgba(255,255,255,0.88);
+                              -fx-background-radius: 24;
+                              -fx-border-color: rgba(148,163,184,0.25);
+                              -fx-border-radius: 24;
+                              -fx-padding: 22;
+                              -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.10), 18, 0.22, 0, 4);">
+
+                <ImageView fx:id="loadedImage"
+                           preserveRatio="true"
+                           style="-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.12), 10, 0.18, 0, 2);" />
+            </StackPane>
+        </VBox>
+    </center>
+
+</BorderPane>

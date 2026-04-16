@@ -1,0 +1,81 @@
+.root-pane {
+    -fx-background-color: linear-gradient(to bottom right, #0f172a, #1e293b);
+}
+
+.side-panel {
+    -fx-background-color: rgba(255, 255, 255, 0.10);
+    -fx-background-radius: 18;
+    -fx-border-color: rgba(255, 255, 255, 0.12);
+    -fx-border-radius: 18;
+    -fx-border-width: 1;
+    -fx-padding: 10;
+}
+
+.main-image {
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.35), 18, 0.3, 0, 6);
+}
+
+.tag-field {
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-padding: 8 10 8 10;
+    -fx-font-size: 13px;
+}
+
+.button {
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-cursor: hand;
+    -fx-padding: 9 14 9 14;
+}
+
+.green-button {
+    -fx-background-color: #22c55e;
+}
+
+.green-button:hover {
+    -fx-background-color: #16a34a;
+}
+
+.blue-button {
+    -fx-background-color: #3b82f6;
+}
+
+.blue-button:hover {
+    -fx-background-color: #2563eb;
+}
+
+.sub-button {
+    -fx-background-color: #64748b;
+}
+
+.sub-button:hover {
+    -fx-background-color: #475569;
+}
+
+.red-button {
+    -fx-background-color: #ef4444;
+}
+
+.red-button:hover {
+    -fx-background-color: #dc2626;
+}
+
+.orange-button {
+    -fx-background-color: #f59e0b;
+}
+
+.orange-button:hover {
+    -fx-background-color: #d97706;
+}
+
+.purple-button {
+    -fx-background-color: #8b5cf6;
+}
+
+.purple-button:hover {
+    -fx-background-color: #7c3aed;
+}

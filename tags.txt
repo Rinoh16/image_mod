@@ -1,0 +1,9 @@
+noir=C:\Users\DELL\IdeaProjects\demo\saved_images\noir.png
+bet=C:\Users\DELL\IdeaProjects\demo\saved_images\bet.png
+imprim3D=C:\Users\DELL\IdeaProjects\demo\saved_images\imprim3D.png
+sep_bet=saved_images\sep_bet.png
+revet=saved_images\revet.png
+revet_mod=saved_images\revet_mod.png
+ecran=saved_images\ecran.png
+Wendyy=saved_images\Wendyy.png
+Cutie=saved_images\Cutie.png
